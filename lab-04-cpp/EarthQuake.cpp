@@ -5,54 +5,54 @@ namespace emergency
 {
 
     Earthquake::Earthquake()
-        : BaseEmergencyType()  // вызов конструктора базы
+        : BaseEmergencyType()  // РІС‹Р·РѕРІ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР° Р±Р°Р·С‹
         , m_magnitude{ 0.0 }
     {
-        std::cout << "[Earthquake] Конструктор по умолчанию\n";
+        std::cout << "[Earthquake] РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ\n";
     }
 
-    // Конструктор с параметрами
+    // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ РїР°СЂР°РјРµС‚СЂР°РјРё
     Earthquake::Earthquake(std::string_view title, std::string_view category, int dangerLevel, double magnitude)
-        : BaseEmergencyType{ title, category, dangerLevel }  // база
+        : BaseEmergencyType{ title, category, dangerLevel }  // Р±Р°Р·Р°
         , m_magnitude{ magnitude }
     {
-        std::cout << "[Earthquake] Создан: " << title << " (магнитуда: " << magnitude << ")\n";
+        std::cout << "[Earthquake] РЎРѕР·РґР°РЅ: " << title << " (РјР°РіРЅРёС‚СѓРґР°: " << magnitude << ")\n";
     }
 
-    // копирования
+    // РєРѕРїРёСЂРѕРІР°РЅРёСЏ
     Earthquake::Earthquake(const Earthquake& other)
-        : BaseEmergencyType{ other }  // конструктор копирования базы
+        : BaseEmergencyType{ other }  // РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ Р±Р°Р·С‹
         , m_magnitude{ other.m_magnitude }
     {
-        std::cout << "[Earthquake] Конструктор копирования: " << GetTitle() << "\n";
+        std::cout << "[Earthquake] РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ: " << GetTitle() << "\n";
     }
 
-    //  перемещения
+    //  РїРµСЂРµРјРµС‰РµРЅРёСЏ
     Earthquake::Earthquake(Earthquake&& other) noexcept
-        : BaseEmergencyType{ std::move(other) }  // вызов конструктора перемещения базы
+        : BaseEmergencyType{ std::move(other) }  // РІС‹Р·РѕРІ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂР° РїРµСЂРµРјРµС‰РµРЅРёСЏ Р±Р°Р·С‹
         , m_magnitude{ other.m_magnitude }
     {
-        std::cout << "[Earthquake] Конструктор перемещения: " << GetTitle() << "\n";
+        std::cout << "[Earthquake] РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРµСЂРµРјРµС‰РµРЅРёСЏ: " << GetTitle() << "\n";
     }
 
-    // Оператор присваивания копированием
+    // РћРїРµСЂР°С‚РѕСЂ РїСЂРёСЃРІР°РёРІР°РЅРёСЏ РєРѕРїРёСЂРѕРІР°РЅРёРµРј
     Earthquake& Earthquake::operator=(const Earthquake& other)
     {
         if (this == &other)
         {
-            return *this;  // проверка самоприсваивания (this)
+            return *this;  // РїСЂРѕРІРµСЂРєР° СЃР°РјРѕРїСЂРёСЃРІР°РёРІР°РЅРёСЏ (this)
         }
 
-        BaseEmergencyType::operator=(other);  // вызов оператора присваивания базы
+        BaseEmergencyType::operator=(other);  // РІС‹Р·РѕРІ РѕРїРµСЂР°С‚РѕСЂР° РїСЂРёСЃРІР°РёРІР°РЅРёСЏ Р±Р°Р·С‹
         m_magnitude = other.m_magnitude;
 
-        std::cout << "[Earthquake] Оператор присваивания: " << GetTitle() << "\n";
+        std::cout << "[Earthquake] РћРїРµСЂР°С‚РѕСЂ РїСЂРёСЃРІР°РёРІР°РЅРёСЏ: " << GetTitle() << "\n";
         return *this;  
     }
 
     Earthquake::~Earthquake()
     {
-        std::cout << "[Earthquake] Уничтожен: " << GetTitle() << "\n";
+        std::cout << "[Earthquake] РЈРЅРёС‡С‚РѕР¶РµРЅ: " << GetTitle() << "\n";
     }
 
     int Earthquake::GetEvacuationRadius() const
@@ -61,7 +61,7 @@ namespace emergency
         return static_cast<int>(m_magnitude * 10);
     }
 
-    // Клонирование 
+    // РљР»РѕРЅРёСЂРѕРІР°РЅРёРµ 
     std::unique_ptr<BaseEmergencyType> Earthquake::Clone() const
     {
         return std::make_unique<Earthquake>(*this);  
@@ -69,6 +69,6 @@ namespace emergency
 
     std::string Earthquake::Describe() const
     {
-        return BaseEmergencyType::Describe() + ", магнитуда: " + std::to_string(m_magnitude);
+        return BaseEmergencyType::Describe() + ", РјР°РіРЅРёС‚СѓРґР°: " + std::to_string(m_magnitude);
     }
 } // namespace emergency

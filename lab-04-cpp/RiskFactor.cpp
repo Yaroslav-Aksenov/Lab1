@@ -9,11 +9,11 @@ namespace emergency
         , m_weight{ weight }
         , m_description{ description }
     {
-        std::cout << "[RiskFactor] Ñîçäàí: " << m_name << "\n";
+        std::cout << "[RiskFactor] Ð¡Ð¾Ð·Ð´Ð°Ð½: " << m_name << "\n";
     }
 
     RiskFactor::RiskFactor()
-        : m_name{ "Ïóñòîé" }
+        : m_name{ "ÐŸÑƒÑÑ‚Ð¾Ð¹" }
         , m_value{ 0.0 }
         , m_weight{ 0.0 }
         , m_description{ "" }
@@ -23,8 +23,8 @@ namespace emergency
 
     RiskFactor::~RiskFactor()
     {
-        if (m_name != "Ïóñòîé") {
-            std::cout << "[RiskFactor] Óíè÷òîæåí: " << m_name << "\n";
+        if (m_name != "ÐŸÑƒÑÑ‚Ð¾Ð¹") {
+            std::cout << "[RiskFactor] Ð£Ð½Ð¸Ñ‡Ñ‚Ð¾Ð¶ÐµÐ½: " << m_name << "\n";
         }
     }
 
@@ -37,7 +37,7 @@ namespace emergency
     {
         if (value < 0.0 || value > 1.0)
         {
-            std::cout << "[Îøèáêà] Çíà÷åíèå ôàêòîðà äîëæíî áûòü îò 0 äî 1\n";
+            std::cout << "[ÐžÑˆÐ¸Ð±ÐºÐ°] Ð—Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ Ñ„Ð°ÐºÑ‚Ð¾Ñ€Ð° Ð´Ð¾Ð»Ð¶Ð½Ð¾ Ð±Ñ‹Ñ‚ÑŒ Ð¾Ñ‚ 0 Ð´Ð¾ 1\n";
             return;
         }
         m_value = value;
@@ -45,10 +45,10 @@ namespace emergency
 
     void RiskFactor::SetWeight(double weight)
     {
-        // âåñ îò 0 äî 1
+        // Ð²ÐµÑ Ð¾Ñ‚ 0 Ð´Ð¾ 1
         if (weight < 0.0 || weight > 1.0)
         {
-            std::cout << "[Îøèáêà] Âåñ ôàêòîðà äîëæåí áûòü îò 0 äî 1, ïîëó÷åíî: " << weight << "\n";
+            std::cout << "[ÐžÑˆÐ¸Ð±ÐºÐ°] Ð’ÐµÑ Ñ„Ð°ÐºÑ‚Ð¾Ñ€Ð° Ð´Ð¾Ð»Ð¶ÐµÐ½ Ð±Ñ‹Ñ‚ÑŒ Ð¾Ñ‚ 0 Ð´Ð¾ 1, Ð¿Ð¾Ð»ÑƒÑ‡ÐµÐ½Ð¾: " << weight << "\n";
             return;
         }
         m_weight = weight;

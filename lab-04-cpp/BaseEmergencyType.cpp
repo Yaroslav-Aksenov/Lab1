@@ -7,7 +7,7 @@ namespace emergency
     BaseEmergencyType::BaseEmergencyType()
         : m_inventoryNumber{ NextInventoryNumber() }
     {
-        std::cout << "[BaseEmergencyType] Êîíñòðóêòîð ïî óìîë÷àíèþ (èíâ. íîìåð: "<< m_inventoryNumber << ")\n";
+        std::cout << "[BaseEmergencyType] ÐšÐ¾Ð½ÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€ Ð¿Ð¾ ÑƒÐ¼Ð¾Ð»Ñ‡Ð°Ð½Ð¸ÑŽ (Ð¸Ð½Ð². Ð½Ð¾Ð¼ÐµÑ€: "<< m_inventoryNumber << ")\n";
     }
 
     BaseEmergencyType::BaseEmergencyType(std::string_view title, std::string_view category, int dangerLevel)
@@ -16,7 +16,7 @@ namespace emergency
         , m_dangerLevel{ dangerLevel }
         , m_inventoryNumber{ NextInventoryNumber() }
     {
-        std::cout << "[BaseEmergencyType] Ñîçäàí: " << m_title<< " (èíâ. íîìåð: " << m_inventoryNumber << ")\n";
+        std::cout << "[BaseEmergencyType] Ð¡Ð¾Ð·Ð´Ð°Ð½: " << m_title<< " (Ð¸Ð½Ð². Ð½Ð¾Ð¼ÐµÑ€: " << m_inventoryNumber << ")\n";
     }
 
     BaseEmergencyType::BaseEmergencyType(const BaseEmergencyType& other)
@@ -25,7 +25,7 @@ namespace emergency
         , m_dangerLevel{ other.m_dangerLevel }
         , m_inventoryNumber{ NextInventoryNumber() } 
     {
-        std::cout << "[BaseEmergencyType] Êîíñòðóêòîð êîïèðîâàíèÿ: " << m_title << "\n";
+        std::cout << "[BaseEmergencyType] ÐšÐ¾Ð½ÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€ ÐºÐ¾Ð¿Ð¸Ñ€Ð¾Ð²Ð°Ð½Ð¸Ñ: " << m_title << "\n";
     }
 
     BaseEmergencyType::BaseEmergencyType(BaseEmergencyType&& other) noexcept
@@ -34,7 +34,7 @@ namespace emergency
         , m_dangerLevel{ other.m_dangerLevel }
         , m_inventoryNumber{ NextInventoryNumber() }
     {
-        std::cout << "[BaseEmergencyType] Êîíñòðóêòîð ïåðåìåùåíèÿ: " << m_title << "\n";
+        std::cout << "[BaseEmergencyType] ÐšÐ¾Ð½ÑÑ‚Ñ€ÑƒÐºÑ‚Ð¾Ñ€ Ð¿ÐµÑ€ÐµÐ¼ÐµÑ‰ÐµÐ½Ð¸Ñ: " << m_title << "\n";
     }
 
     BaseEmergencyType& BaseEmergencyType::operator=(const BaseEmergencyType& other)
@@ -49,13 +49,13 @@ namespace emergency
         m_category = other.m_category;
         m_dangerLevel = other.m_dangerLevel;
 
-        std::cout << "[BaseEmergencyType] Îïåðàòîð ïðèñâàèâàíèÿ: " << m_title << "\n";
+        std::cout << "[BaseEmergencyType] ÐžÐ¿ÐµÑ€Ð°Ñ‚Ð¾Ñ€ Ð¿Ñ€Ð¸ÑÐ²Ð°Ð¸Ð²Ð°Ð½Ð¸Ñ: " << m_title << "\n";
         return *this;
     }
 
     std::string BaseEmergencyType::Describe() const
     {
-        return Header() + ", óðîâåíü îïàñíîñòè: " + std::to_string(m_dangerLevel);
+        return Header() + ", ÑƒÑ€Ð¾Ð²ÐµÐ½ÑŒ Ð¾Ð¿Ð°ÑÐ½Ð¾ÑÑ‚Ð¸: " + std::to_string(m_dangerLevel);
     }
 
     void BaseEmergencyType::SetDangerLevel(int level)
@@ -70,7 +70,7 @@ namespace emergency
 
     std::string BaseEmergencyType::Header() const
     {
-        return "×Ñ \"" + m_title + "\" [" + m_category + "], èíâ. íîìåð: "
+        return "Ð§Ð¡ \"" + m_title + "\" [" + m_category + "], Ð¸Ð½Ð². Ð½Ð¾Ð¼ÐµÑ€: "
             + std::to_string(m_inventoryNumber);
     }
 
@@ -86,15 +86,15 @@ namespace emergency
         m_category = std::move(other.m_category);
         m_dangerLevel = other.m_dangerLevel;
 
-        std::cout << "[BaseEmergencyType] Îïåðàòîð ïðèñâàèâàíèÿ ïåðåìåùåíèåì: "
+        std::cout << "[BaseEmergencyType] ÐžÐ¿ÐµÑ€Ð°Ñ‚Ð¾Ñ€ Ð¿Ñ€Ð¸ÑÐ²Ð°Ð¸Ð²Ð°Ð½Ð¸Ñ Ð¿ÐµÑ€ÐµÐ¼ÐµÑ‰ÐµÐ½Ð¸ÐµÐ¼: "
             << m_title << "\n";
         return *this;
     }
 
     BaseEmergencyType::~BaseEmergencyType()
     {
-        std::cout << "[BaseEmergencyType] Óíè÷òîæåí: " << m_title
-            << " (èíâ. íîìåð: " << m_inventoryNumber << ")\n";
+        std::cout << "[BaseEmergencyType] Ð£Ð½Ð¸Ñ‡Ñ‚Ð¾Ð¶ÐµÐ½: " << m_title
+            << " (Ð¸Ð½Ð². Ð½Ð¾Ð¼ÐµÑ€: " << m_inventoryNumber << ")\n";
     }
 
     std::string BaseEmergencyType::GetShortTitle() const
@@ -108,11 +108,11 @@ namespace emergency
     
     void BaseEmergencyType::RegisterIn(Region& region) const
     {
-        // Ïåðåäàåì òåêóùèé îáúåêò this â ìåòîä äðóãîãî îáúåêòà
+        // ÐŸÐµÑ€ÐµÐ´Ð°ÐµÐ¼ Ñ‚ÐµÐºÑƒÑ‰Ð¸Ð¹ Ð¾Ð±ÑŠÐµÐºÑ‚ this Ð² Ð¼ÐµÑ‚Ð¾Ð´ Ð´Ñ€ÑƒÐ³Ð¾Ð³Ð¾ Ð¾Ð±ÑŠÐµÐºÑ‚Ð°
         region.RegisterEmergency(*this);
     }
 
-    // Ïóíêò 9: Ïîèñê ïîäñòðîêè
+    // ÐŸÑƒÐ½ÐºÑ‚ 9: ÐŸÐ¾Ð¸ÑÐº Ð¿Ð¾Ð´ÑÑ‚Ñ€Ð¾ÐºÐ¸
     bool BaseEmergencyType::HasKeyword(std::string_view keyword) const
     {
         return m_title.find(keyword) != std::string::npos;

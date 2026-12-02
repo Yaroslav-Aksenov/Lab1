@@ -15,10 +15,10 @@ namespace emergency
         std::string m_code{};
         int m_population{ 0 };
 
-        // КОМПОЗИЦИЯ Region единолично владеет факторами через unique_ptr
+        // РљРћРњРџРћР—РР¦РРЇ Region РµРґРёРЅРѕР»РёС‡РЅРѕ РІР»Р°РґРµРµС‚ С„Р°РєС‚РѕСЂР°РјРё С‡РµСЂРµР· unique_ptr
         std::vector<std::unique_ptr<RiskFactor>> m_factors;
 
-        // АГРЕГАЦИЯ Region делит владение типом ЧС через shared_ptr
+        // РђР“Р Р•Р“РђР¦РРЇ Region РґРµР»РёС‚ РІР»Р°РґРµРЅРёРµ С‚РёРїРѕРј Р§РЎ С‡РµСЂРµР· shared_ptr
         std::shared_ptr<BaseEmergencyType> m_emergencyType;
 
     public:
@@ -29,15 +29,15 @@ namespace emergency
         [[nodiscard]] std::string_view GetName() const;
         [[nodiscard]] std::string_view GetCode() const;
         [[nodiscard]] int GetPopulation() const;
-        [[nodiscard]] size_t GetFactorCount() const; // size_t вместо int для вектора
+        [[nodiscard]] size_t GetFactorCount() const; // size_t РІРјРµСЃС‚Рѕ int РґР»СЏ РІРµРєС‚РѕСЂР°
 
-        // Возвращаем shared_ptr (или nullptr, если не задан)
+        // Р’РѕР·РІСЂР°С‰Р°РµРј shared_ptr (РёР»Рё nullptr, РµСЃР»Рё РЅРµ Р·Р°РґР°РЅ)
         [[nodiscard]] std::shared_ptr<BaseEmergencyType> GetEmergencyType() const;
 
-        // Принимает shared_ptr по значению (увеличивает счетчик ссылок)
+        // РџСЂРёРЅРёРјР°РµС‚ shared_ptr РїРѕ Р·РЅР°С‡РµРЅРёСЋ (СѓРІРµР»РёС‡РёРІР°РµС‚ СЃС‡РµС‚С‡РёРє СЃСЃС‹Р»РѕРє)
         void SetEmergencyType(std::shared_ptr<BaseEmergencyType> type);
 
-        // Принимает unique_ptr через std::move (передаем право владения)
+        // РџСЂРёРЅРёРјР°РµС‚ unique_ptr С‡РµСЂРµР· std::move (РїРµСЂРµРґР°РµРј РїСЂР°РІРѕ РІР»Р°РґРµРЅРёСЏ)
         void AddFactor(std::unique_ptr<RiskFactor> factor);
 
         [[nodiscard]] double GetTotalRisk() const;

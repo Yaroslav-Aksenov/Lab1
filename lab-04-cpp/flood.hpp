@@ -3,7 +3,7 @@
 
 namespace emergency
 {
-    class Flood final : public BaseEmergencyType  // final нельзя наследоваться
+    class Flood final : public BaseEmergencyType  // final РЅРµР»СЊР·СЏ РЅР°СЃР»РµРґРѕРІР°С‚СЊСЃСЏ
     {
     private:
         double m_waterLevel{};  
@@ -21,7 +21,7 @@ namespace emergency
         int GetEvacuationRadius() const override;
         std::unique_ptr<BaseEmergencyType> Clone() const override;
 
-        // Переопределение Describe() без вызова базы 
+        // РџРµСЂРµРѕРїСЂРµРґРµР»РµРЅРёРµ Describe() Р±РµР· РІС‹Р·РѕРІР° Р±Р°Р·С‹ 
         std::string Describe() const override;
 
         double GetWaterLevel() const { return m_waterLevel; }

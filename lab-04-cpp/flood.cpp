@@ -7,32 +7,32 @@ namespace emergency
         : BaseEmergencyType()
         , m_waterLevel{ 0.0 }
     {
-        std::cout << "[Flood] Конструктор по умолчанию\n";
+        std::cout << "[Flood] РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ\n";
     }
 
     Flood::Flood(std::string_view title, std::string_view category, int dangerLevel, double waterLevel)
         : BaseEmergencyType{ title, category, dangerLevel }
         , m_waterLevel{ waterLevel }
     {
-        std::cout << "[Flood] Создан: " << title << " (уровень воды: " << waterLevel << " м)\n";
+        std::cout << "[Flood] РЎРѕР·РґР°РЅ: " << title << " (СѓСЂРѕРІРµРЅСЊ РІРѕРґС‹: " << waterLevel << " Рј)\n";
     }
 
     Flood::Flood(const Flood& other)
         : BaseEmergencyType{ other }
         , m_waterLevel{ other.m_waterLevel }
     {
-        std::cout << "[Flood] Конструктор копирования: " << GetTitle() << "\n";
+        std::cout << "[Flood] РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ: " << GetTitle() << "\n";
     }
 
-    // Конструктор перемещения
+    // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРµСЂРµРјРµС‰РµРЅРёСЏ
     Flood::Flood(Flood&& other) noexcept
         : BaseEmergencyType{ std::move(other) }
         , m_waterLevel{ other.m_waterLevel }
     {
-        std::cout << "[Flood] Конструктор перемещения: " << GetTitle() << "\n";
+        std::cout << "[Flood] РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРµСЂРµРјРµС‰РµРЅРёСЏ: " << GetTitle() << "\n";
     }
 
-    // присваивания
+    // РїСЂРёСЃРІР°РёРІР°РЅРёСЏ
     Flood& Flood::operator=(const Flood& other)
     {
         if (this == &other)
@@ -43,13 +43,13 @@ namespace emergency
         BaseEmergencyType::operator=(other);
         m_waterLevel = other.m_waterLevel;
 
-        std::cout << "[Flood] Оператор присваивания: " << GetTitle() << "\n";
+        std::cout << "[Flood] РћРїРµСЂР°С‚РѕСЂ РїСЂРёСЃРІР°РёРІР°РЅРёСЏ: " << GetTitle() << "\n";
         return *this;
     }
 
     Flood::~Flood()
     {
-        std::cout << "[Flood] Уничтожен: " << GetTitle() << "\n";
+        std::cout << "[Flood] РЈРЅРёС‡С‚РѕР¶РµРЅ: " << GetTitle() << "\n";
     }
 
     int Flood::GetEvacuationRadius() const
@@ -62,11 +62,11 @@ namespace emergency
         return std::make_unique<Flood>(*this);
     }
 
-    // Describe() без вызова базового класса 
+    // Describe() Р±РµР· РІС‹Р·РѕРІР° Р±Р°Р·РѕРІРѕРіРѕ РєР»Р°СЃСЃР° 
     std::string Flood::Describe() const
     {
-        return "Наводнение \"" + std::string{ GetTitle() } + "\", уровень воды: "
-            + std::to_string(m_waterLevel) + " м, радиус эвакуации: "
-            + std::to_string(GetEvacuationRadius()) + " км";
+        return "РќР°РІРѕРґРЅРµРЅРёРµ \"" + std::string{ GetTitle() } + "\", СѓСЂРѕРІРµРЅСЊ РІРѕРґС‹: "
+            + std::to_string(m_waterLevel) + " Рј, СЂР°РґРёСѓСЃ СЌРІР°РєСѓР°С†РёРё: "
+            + std::to_string(GetEvacuationRadius()) + " РєРј";
     }
 } // namespace emergency
