@@ -35,3 +35,30 @@ out/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
+
+# ===== Visual Studio (C++) =====
+.vs/
+x64/
+Debug/
+Release/
+*.suo
+*.user
+*.sdf
+*.opensdf
+ipch/
+*.db
+*.opendb
+
+# ===== .NET / C# =====
+bin/
+obj/
+*.nupkg
+*.snupkg
+packages/
+*.userosscache
+*.sln.docstates
+TestResults/
+
+# ===== Общие =====
+Thumbs.db
+Desktop.ini
