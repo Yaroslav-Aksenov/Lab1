@@ -50,6 +50,7 @@ int main() {
         BaseEmergencyType* basePtr = bridge.get();
 
         std::cout << "Describe (позднее связывание): " << basePtr->Describe() << "\n";
+        std::cout << "Category (раннее связывание): " << basePtr->GetCategory() << "\n";
 
         
 
